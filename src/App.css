@@ -1,0 +1,301 @@
+/* Reset and base */
+html, body {
+  height: auto;
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  background: #000000;
+  color: #32ff32;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Center the whole app vertically and horizontally */
+body {
+  display: flex;
+  justify-content: center;  
+  align-items: center;      
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* App container */
+.app {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px 40px;
+  box-sizing: border-box;
+  background: #000000;
+  border-radius: 15px;
+  box-shadow:
+    0 0 8px #32ff32,
+    inset 0 0 6px #32ff32;
+  text-align: center;
+  border: 1px solid #32ff32;
+}
+
+/* Header */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 25px;
+  color: #32ff32;
+  text-shadow:
+    0 0 5px #32ff32,
+    0 0 10px #32ff32;
+  letter-spacing: 3px;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid #32ff32;
+  color: #32ff32;
+  padding: 12px 22px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  margin: 10px 8px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-weight: 700;
+  box-shadow:
+    0 0 5px #32ff32;
+}
+
+button:hover:not(:disabled) {
+  background-color: #32ff32;
+  color: #000000;
+  box-shadow:
+    0 0 15px #32ff32;
+}
+
+button:disabled {
+  border-color: #004400;
+  color: #004400;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Pizza Cards Grid */
+.pizza-list {
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* Responsive: 2 columns on tablets */
+@media (max-width: 1024px) {
+  .pizza-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 600px) {
+  .pizza-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pizza card styles */
+.pizza-card {
+  background: #000000;
+  border-radius: 15px;
+  box-shadow:
+    0 0 8px #32ff32,
+    inset 0 0 6px #32ff32;
+  padding: 25px;
+  text-align: left;
+  position: relative;
+  border: 1px solid #32ff32;
+  color: #32ff32;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.pizza-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 12px #32ff32,
+    inset 0 0 10px #32ff32;
+}
+
+.pizza-card h3 {
+  margin-top: 0;
+  color: #32ff32;
+  font-size: 1.6rem;
+  text-shadow:
+    0 0 5px #32ff32,
+    0 0 10px #32ff32;
+}
+
+.pizza-card p {
+  margin: 6px 0;
+  font-size: 1rem;
+  text-shadow: 0 0 4px #32ff32;
+}
+
+/* Pizza card buttons */
+.pizza-card button {
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  margin-right: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 5px #32ff32;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pizza-card button:first-of-type {
+  background-color: #7fff7f;
+  color: #000000;
+  box-shadow:
+    0 0 8px #7fff7f;
+}
+
+.pizza-card button:first-of-type:hover {
+  background-color: #5cd65c;
+  box-shadow:
+    0 0 12px #5cd65c;
+}
+
+.pizza-card button:last-of-type {
+  background-color: #32ff32;
+  color: #000000;
+  box-shadow:
+    0 0 8px #32ff32;
+}
+
+.pizza-card button:last-of-type:hover {
+  background-color: #28cc28;
+  box-shadow:
+    0 0 12px #28cc28;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 40, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+.modal-content {
+  background: #000000;
+  border-radius: 20px;
+  padding: 35px 40px;
+  max-width: 450px;
+  width: 90%;
+  box-shadow:
+    0 0 12px #32ff32,
+    0 0 20px #32ff32 inset;
+  text-align: left;
+  box-sizing: border-box;
+  color: #32ff32;
+  font-weight: 600;
+  border: 1px solid #32ff32;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #7fff7f;
+  font-weight: 700;
+  font-size: 2rem;
+  text-shadow:
+    0 0 8px #7fff7f,
+    0 0 15px #7fff7f;
+}
+
+/* Error message */
+.modal-content p {
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #ff3300;
+  text-shadow: 0 0 6px #ff3300;
+}
+
+/* Inputs and textarea */
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 2px solid #32ff32;
+  border-radius: 12px;
+  background: #002200;
+  color: #32ff32;
+  font-size: 1.1rem;
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  box-shadow:
+    inset 0 0 8px #32ff32;
+  transition: border-color 0.3s ease;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  outline: none;
+  border-color: #7fff7f;
+  box-shadow:
+    inset 0 0 12px #7fff7f,
+    0 0 8px #7fff7f;
+}
+
+/* Buttons in modal */
+.modal-content button {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  border: none;
+  margin-right: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.modal-content button:disabled {
+  background-color: #004400;
+  cursor: not-allowed;
+  box-shadow: none;
+  color: #004400;
+}
+
+.modal-content button:first-of-type {
+  background-color: #7fff7f;
+  color: #000000;
+  box-shadow:
+    0 0 12px #7fff7f;
+}
+
+.modal-content button:first-of-type:hover:not(:disabled) {
+  background-color: #5cd65c;
+  box-shadow:
+    0 0 18px #5cd65c;
+}
+
+.modal-content button:last-of-type {
+  background-color: #004400;
+  color: #32ff32;
+  box-shadow:
+    0 0 6px #32ff32;
+}
+
+.modal-content button:last-of-type:hover {
+  background-color: #007700;
+  box-shadow:
+    0 0 10px #32ff32;
+}
