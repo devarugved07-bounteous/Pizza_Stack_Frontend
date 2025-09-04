@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    // Target modern JS
+    "target": "ESNext",
+    "module": "ESNext",
+
+    // Required for React + JSX with Vite
+    "jsx": "react-jsx",
+
+    // Base libraries available in browser
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+
+    // Type-checking
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noUncheckedSideEffectImports": true,
+
+    // Output settings (optional if not using tsc to build)
+    "sourceMap": true,
+    "declaration": false,
+    "declarationMap": false,
+
+    // Module resolution
+    "moduleResolution": "Node",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    // Optional stricter dev options
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src","vite-env.d.ts"],
+  "exclude": ["dist", "node_modules"]
+}
